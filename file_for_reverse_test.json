@@ -45,5 +45,14 @@
   },
   {
     "coordinates": {"lat": "sdfsd", "lon": "*-+*-1553"}
+  },
+  {
+    "coordinates": {"lat": "0.0000000", "lon": "0.0000000"}
+  },
+  {
+    "coordinates": {"lat": " ", "lon": " "}
+  },
+  {
+    "coordinates": {"lat": "1000.0001", "lon": "2562.52541"}
   }
 ]

@@ -39,5 +39,38 @@
     "county": " ",
     "country": " ",
     "coordinates": null
+  },
+  {
+    "street": "10/52",
+    "city": "965874522",
+    "county": "54657894",
+    "country": "Россия",
+    "coordinates": null
+  },
+  {
+    "street": "*?:;",
+    "city": "/**/*;№)(**№",
+    "county": "@@@@@@@",
+    "country": "-=-=___++++",
+    "coordinates": null
+  },
+  {
+    "street": "0",
+    "city": "0",
+    "county": "0",
+    "country": "0",
+    "coordinates": null
+  },
+  {"street": "Вологда",
+    "city": "10/Псковская",
+    "county": "Россия",
+    "country": "Вологодская область",
+    "coordinates": null
+  },
+  {"street": "10/Pskovskaya",
+    "city": "Vologda",
+    "county": "Vologodskaya oblast",
+    "country": "Russia",
+    "coordinates": null
   }
 ]
