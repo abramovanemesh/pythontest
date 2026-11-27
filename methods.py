@@ -5,10 +5,17 @@ import allure
 import json
 from pathlib import Path
 
-headers = {
+
+class UrlMake:
+    headers = {
     'User-Agent': 'MyGeocodingApp/1.0 (abramova-nemesh@gmail.com)',
     'Accept': 'application/json'
-}
+    }
+    base_url = 'https://nominatim.openstreetmap.org/'
+    def build_url(self):
+
+
+
 # Получение ответа
 def check_response(response):
     with allure.step("Получение статус кода запроса"):

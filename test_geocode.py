@@ -11,6 +11,7 @@ class TestGeocode:
 
     @allure.title('Проверка обратного геокодирования - поиск адреса по координатам')
     @pytest.mark.parametrize("params", params_for_revers_test)
+    @pytest.mark.reverse
     def test_reverse_geocode(self, params):
         with allure.step('Получение адреса по координатам'):
             response_data = makes_url_reverse_geocode(lat = params["coordinates"]["lat"],
@@ -32,6 +33,7 @@ class TestGeocode:
 
     @allure.title('Проверка прямого геокодирования - поиск координат по адресу')
     @pytest.mark.parametrize('params', params_for_search_test)
+    @pytest.mark.search
     def test_search_geocode(self, params):
         with allure.step('Составление запроса через задание адреса'):
             response_data = makes_url_search_geocode(street = params['street'], city = params['city'],
