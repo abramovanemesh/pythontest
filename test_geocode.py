@@ -1,8 +1,7 @@
 import pytest
 import allure
-
-from methods import makes_url_reverse_geocode, makes_url_search_geocode, get_coordinates, load_json
-#from file_result_geocode import params_for_search_test, params_for_revers_test
+from logger_conf import logger
+from methods import makes_url_reverse_geocode, load_json, get_coordinates, makes_url_search_geocode
 
 params_for_revers_test = load_json("file_for_reverse_test.json")
 params_for_search_test = load_json("file_for_search_test.json")
@@ -19,6 +18,7 @@ class TestGeocode:
         with allure.step('Сравнение ожидаемых результатов с действительными'):
             actual_address = response_data.get("address", None)
             assert actual_address is not None, "В ответе нет параметра address"
+            logger.info("В теле ответа есть все нужные данные")
             mistakes = 0
             for key in params:
                 if key == "coordinates":
@@ -27,8 +27,6 @@ class TestGeocode:
                     mistakes += 1
                 assert mistakes == 0, (f" actual_address[key]={actual_address[key]},"
                                       f"params[key]={params[key]}")
-
-
 
 
     @allure.title('Проверка прямого геокодирования - поиск координат по адресу')
@@ -45,4 +43,4 @@ class TestGeocode:
             assert actual_coord == params['coordinates'], (f'Полученные координаты - {actual_coord}, '
                                                            f'ожидаемые - {params["coordinates"]}')
 
-
+    #

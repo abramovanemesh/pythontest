@@ -5,64 +5,69 @@ import allure
 import json
 from pathlib import Path
 
-
-class UrlMake:
+class MakeURL:
     headers = {
-    'User-Agent': 'MyGeocodingApp/1.0 (abramova-nemesh@gmail.com)',
-    'Accept': 'application/json'
+        'User-Agent': 'MyGeocodingApp/1.0 (abramova-nemesh@gmail.com)',
+        'Accept': 'application/json'
     }
     base_url = 'https://nominatim.openstreetmap.org/'
-    def build_url(self):
+    timeout = 10
 
+    def __init__(self, mode, params):
+        self.mode=mode
+        self.params=params
 
+    def make_url(self):
+        response = requests.get(url=MakeURL.base_url+self.mode, params=self.params, headers=MakeURL.headers, timeout=MakeURL.timeout)
+        logger.info(f"URL запроса: {response.url}")
+        return response
 
-# Получение ответа
-def check_response(response):
-    with allure.step("Получение статус кода запроса"):
-        logger.info(f"URL запроса: {response.url}. \n Получен статус код: {response.status_code}")
-        assert response.status_code == 200, f'Статус код отличается от 200 - {response.status_code}'
-    with allure.step("Получение тела ответа response_data"):
-        response_data = response.json()
-        logger.info(f"Получено тело ответа: {response_data}")
-        return response_data
+    @staticmethod
+    def check_response_status_code(response):
+        with allure.step("Получение статус кода запроса"):
+            logger.info(f"Для URL запроса получен статус код: {response.status_code}")
+            assert response.status_code == 200, f'Статус код отличается от 200 - {response.status_code}'
 
-# ф-я на генерирование url для поиска по координатам
-def makes_url_reverse_geocode(lat, lon):
-    with allure.step("Отправка URL-запроса"):
-        base_url = 'https://nominatim.openstreetmap.org/reverse'
-        params = {
-            'lat': lat,
-            'lon': lon,
-            'format': 'jsonv2',
-            'accept-language': 'ru'
-        }
-        logger.info(f"Координаты для обратного геокодинга lat={lat}, lon={lon}")
-        response = requests.get(base_url, params=params, headers=headers, timeout=10)
-        response_data = check_response(response)
+    @staticmethod
+    def check_response_data(response):
+        with allure.step("Получение тела ответа response_data"):
+            response_data = response.json()
+            logger.info(f"Получено тело ответа: {response_data}")
+            return response_data
+
+    def take_response_data(self):
+        response = self.make_url()
+        self.check_response_status_code(response)
+        response_data = self.check_response_data(response)
         time.sleep(1)
         return response_data
 
-
-
-
+def makes_url_reverse_geocode(lat, lon):
+        logger.info(f"Координаты для обратного геокодинга lat={lat}, lon={lon}")
+        coord = MakeURL(mode='reverse',
+                        params={
+                            'lat': lat,
+                            'lon': lon,
+                            'format': 'jsonv2',
+                            'accept-language': 'ru'
+                        })
+        response_data = coord.take_response_data()
+        return response_data
 
 
 # функция для нахождения координат по адресу
 def makes_url_search_geocode(street, city, county, country):
-    with allure.step("Отправка URL-запроса"):
-        base_url = 'https://nominatim.openstreetmap.org/search'
-        params = {
-            'street': street,
-            'city': city,
-            'county': county,
-            'country': country,
-            'format': 'jsonv2',
-            'accept-language': 'ru'
-        }
         logger.info(f"Поиск по адресу: {street}, {city}, {county}, {country}")
-        response = requests.get(base_url, params=params, headers=headers, timeout=10)
-        response_data = check_response(response)
-        time.sleep(1)
+        address = MakeURL(mode='search',
+                        params={
+                            'street': street,
+                            'city': city,
+                            'county': county,
+                            'country': country,
+                            'format': 'jsonv2',
+                            'accept-language': 'ru'
+        })
+        response_data = address.take_response_data()
         return response_data
 
 # Получение координат из ответа
@@ -77,8 +82,6 @@ def get_coordinates(response_data):
         actual_coord = None
         logger.info(f"По указанному адресу координаты не найдены")
     return actual_coord
-
-
 
 #Чтение json файла
 DATA_DIR = Path(__file__).parent
