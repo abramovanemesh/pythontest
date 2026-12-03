@@ -43,4 +43,3 @@ class TestGeocode:
             assert actual_coord == params['coordinates'], (f'Полученные координаты - {actual_coord}, '
                                                            f'ожидаемые - {params["coordinates"]}')
 
-    #
