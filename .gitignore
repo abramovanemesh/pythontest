@@ -1,6 +1,7 @@
 # Папки с результатами Allure
 allure/
 allureress/
+reports/
 
 # Логгер
 /test.log
