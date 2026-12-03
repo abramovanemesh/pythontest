@@ -15,6 +15,6 @@ def pytest_exception_interact(node, call, report):
         safe_name = node.nodeid.replace("/", "_").replace("::", "_")
         logfile=reports_dir/f"{safe_name}_{stamp}"
         logfile.write_text(report.caplog, encoding="utf-8")
-        allure.attach(report.caplog, "report_caplog", allure.attachment_type.TEXT)
+        allure.attach(report.caplog, "лог теста с ошибкой", allure.attachment_type.TEXT)
 
         allure.attach(str(call.excinfo.value), "Текст ошибки")
